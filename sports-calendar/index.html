@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="按年龄翻看羽毛球、足球、游泳和滑雪的亲子玩法。">
+<title>十六的运动日历 · Xianning</title>
+<style>
+  /* Seven title glyphs from LXGW WenKai Lite v1.530. See OFL.txt. */
+  @font-face { font-family: "Calendar Title Kai"; src: url("calendar-title.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  :root { color-scheme: light; --paper: #fffaf0; --ink: #212524; --muted: #3c4741; --cobalt: #2837a4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  a { color: inherit; text-underline-offset: 4px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid #32687a; outline-offset: 3px; }
+  .wrap { width: min(1180px, 92%); margin-inline: auto; }
+  .masthead { display: flex; justify-content: space-between; align-items: center; min-height: 64px; border-bottom: 1px solid var(--ink); font-size: 13px; }
+  .masthead a { text-decoration: none; }
+  .brand { font-weight: 700; letter-spacing: .1em; }
+  .intro { padding: 38px 0 22px; }
+  h1 { margin: 0 0 11px; font-family: "Calendar Title Kai", "Kaiti SC", KaiTi, serif; font-size: clamp(33px, 5vw, 70px); font-weight: 400; line-height: 1.22; letter-spacing: .02em; }
+  .intro p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .age-nav { display: flex; gap: 5px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .age-nav button { background: transparent; border: 1px solid transparent; min-height: 44px; padding: 0 12px; font-size: 13px; }
+  .age-nav button[aria-pressed="true"] { background: #e8e9ff; border-color: var(--cobalt); color: var(--cobalt); font-weight: 700; }
+  .age-nav button:hover { border-color: var(--rule); }
+  .calendar { display: grid; grid-template-columns: 39% minmax(0, 1fr); gap: 4px; }
+  .age-page { background: var(--cobalt); color: #fff; padding: clamp(18px, 3.2vw, 44px); display: grid; align-content: space-between; min-height: 328px; position: relative; overflow: hidden; isolation: isolate; }
+  .age-page::before { content: ""; z-index: -1; position: absolute; inset: -55px -116px auto auto; width: 250px; height: 250px; border: 30px solid #ffffff24; border-radius: 50%; }
+  .page-turn { display: flex; justify-content: space-between; border-top: 1px solid #ffffff80; padding-top: 8px; gap: 12px; }
+  .page-turn button { background: transparent; border: 0; min-height: 44px; padding: 0 4px; font-size: 13px; }
+  .page-turn button:disabled { color: #ccd0f5; cursor: default; }
+  .age-page :focus-visible { outline-color: var(--paper); }
+  .age-page h2 { margin: 0; font-size: clamp(71px, 9vw, 142px); line-height: .9; letter-spacing: -.09em; font-variant-numeric: lining-nums tabular-nums; }
+  .age-page h2 span:last-child { font-size: .24em; letter-spacing: 0; margin-left: .48em; }
+  .age-page p { margin: 15px 0 32px; font-size: 15px; color: #f4f3ff; }
+  .sports { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 4px; }
+  details.sport { padding: 0 clamp(14px, 2vw, 28px); min-width: 0; background: var(--sport); }
+  .sport summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px 10px; align-content: center; align-items: center; list-style: none; min-height: 158px; padding: 16px 0; cursor: pointer; }
+  .sport summary:focus-visible { outline-offset: -1px; }
+  .sport summary::-webkit-details-marker { display: none; }
+  .sport-name { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+  .sport-name::before { content: ""; width: .66em; height: .66em; background: currentColor; border-radius: 50%; }
+  .sport strong { grid-row: 2; font-size: clamp(18px, 2vw, 27px); font-weight: 500; line-height: 1.35; }
+  .sport summary::after { content: "+"; grid-column: 2; grid-row: 2; font-size: 23px; }
+  .sport[open] summary::after { content: "−"; }
+  .sport[open] summary { min-height: 100px; }
+  .sport dl { padding: 0 0 18px; margin: 0; display: grid; gap: 4px; font-size: 14px; line-height: 1.8; }
+  .sport dt { font-weight: 500; }
+  .sport dd { margin: 0 0 8px; color: var(--muted); }
+  .season { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; gap: 4px; }
+  .season button { border: 2px solid transparent; text-align: left; min-height: 46px; padding: 8px 11px; background: var(--season); font-size: 13px; }
+  .season button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+  .season button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .season-note { margin: 4px 0 0; min-height: 48px; background: var(--selected-season); padding: 10px 13px 11px; font-size: 14px; line-height: 1.6; }
+  .season-note strong { margin-right: .65em; }
+  footer { padding: 19px 0 38px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+  footer a { display: inline-block; margin-right: 1em; }
+  @media (max-width: 670px) {
+    .wrap { width: calc(100% - 32px); }
+    .masthead { min-height: 50px; }
+    .intro { padding-top: 28px; }
+    .age-nav { gap: 2px; }
+    .age-nav button { padding-inline: 7px; }
+    .calendar { grid-template-columns: 1fr; }
+    .age-page { min-height: 0; padding: 20px 18px 10px; }
+    .age-page p { margin-bottom: 16px; }
+    .sports { grid-template-columns: 1fr; }
+    details.sport { padding-inline: 17px; }
+    .sport summary, .sport[open] summary { min-height: 69px; padding: 10px 0; gap: 4px 10px; }
+    .season button { padding-inline: 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead wrap">
+  <a class="brand" href="/" aria-label="Xianning 主页">Xianning</a>
+  <a href="/">回到主页 ↗</a>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>十六的运动日历</h1>
+    <p>和十六一起打球、下水、玩雪。按年龄翻，看看这阵子可以一起玩什么。</p>
+  </div>
+  <nav class="age-nav" aria-label="选择年龄段"></nav>
+  <section class="calendar" aria-label="运动路线图">
+    <div class="age-page">
+      <div aria-live="polite" aria-atomic="true">
+        <h2><span id="age"></span><span>岁</span></h2>
+        <p id="chapter"></p>
+      </div>
+      <div class="page-turn">
+        <button id="prev" type="button">← 上一阶段</button>
+        <button id="next" type="button">下一阶段 →</button>
+      </div>
+    </div>
+    <div class="sports" id="sports"></div>
+  </section>
+  <nav class="season" aria-label="选择季节"></nav>
+  <p class="season-note" id="season-note" aria-live="polite"><strong></strong><span></span></p>
+  <footer>
+    <div>年龄用来翻页，孩子的兴趣和准备程度决定怎么玩。</div>
+    <a href="https://www.healthychildren.org/English/healthy-living/sports/Pages/Is-Your-Child-Ready-for-Sports.aspx">AAP · 运动准备度</a>
+    <a href="https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Swim-Lessons.aspx">AAP · 游泳与水边安全</a>
+    <a href="https://www.healthychildren.org/English/healthy-living/sports/Pages/Skiing-and-Snowboarding.aspx">AAP · 滑雪安全</a>
+  </footer>
+  <noscript>请启用 JavaScript 查看运动日历。</noscript>
+</main>
+<template id="sport-template">
+  <details class="sport">
+    <summary><span class="sport-name"></span><strong></strong></summary>
+    <dl>
+      <dt>一起试试</dt><dd></dd>
+      <dt>留意</dt><dd></dd>
+      <dt>可以准备</dt><dd></dd>
+    </dl>
+  </details>
+</template>
+<script>
+  const sports = [
+    { name: "羽毛球", color: "#d6eb83" },
+    { name: "足球", color: "#ffb57f" },
+    { name: "游泳", color: "#9ce0e6" },
+    { name: "滑雪", color: "#dac1f2" }
+  ];
+  const seasons = [
+    { name: "春", color: "#c4e56c" }, { name: "夏", color: "#ffdb65" },
+    { name: "秋", color: "#ff9f76" }, { name: "冬", color: "#afd5f7" }
+  ];
+  const stages = [
+    {
+      age: "1–2", chapter: "先一起玩",
+      activities: [
+        ["一起看球", "让他在安全距离看家人打几回合，回家再投掷软布球。", "他会不会追着球看，或者把布球递回来。", "找个远离挥拍区的观赛位置。"],
+        ["把软球滚回来", "面对面坐下，把软球慢慢滚给他。愿意站起来时，让他自己拨一拨球。", "他会不会主动把球推回来。", "拿一个轻软、好抓的大球，留出一块平地。"],
+        ["陪他摸摸水", "在熟悉的环境玩舀水、拍水。去泳池时，成人下水陪同，持续在伸手可及的范围内看护。", "他会主动摸水，还是想停一停。", "找设施适合幼儿、允许家长全程陪同的场地。"],
+        ["冬天一起玩雪", "尝试摸雪、踩脚印，选远离滑行线路的平坦区域。", "他会不会主动往雪地走，冷了或不舒服就结束。", "备防水手套、防滑鞋和干袜子。"]
+      ],
+      notes: [["足球", "地面干爽时找块平地，轮流把软球滚回来。"], ["游泳", "从熟悉的浅水环境开始，成人全程贴身看护。"], ["羽毛球", "去看家人打一小会儿，留意他会不会追着球看。"], ["滑雪", "有雪就一起踩脚印，选远离雪道的平坦区。"]]
+    },
+    {
+      age: "3–5", chapter: "把动作变成游戏",
+      activities: [
+        ["抛一抛，碰一碰", "把大软球往上抛，让他用手接，愿意了再在空地用短拍碰慢球。", "他会主动追球，还是更喜欢抛接。", "备轻短拍和慢球，清空挥拍范围。"],
+        ["把球送进门", "用两个标志物当球门，一起踢进去，轮流守门。", "进球之后他想再来，还是更喜欢和人传球。", "找块平地。想试集体活动时，先看教练怎么组织游戏。"],
+        ["适应水，再学基础动作", "按舒适程度尝试吹泡泡、扶池边移动或适龄课程。始终安排成人专注看护。", "他愿意入水，也能主动表达冷、累或想离开。", "问清课程的家长陪同、监督规则和水中安全教学。"],
+        ["玩雪之后试双板", "如果孩子愿意、能听简单指令，并符合雪场要求，可以约儿童教练在初学区做短体验。", "他愿意穿雪鞋，能表达冷和累，并能配合停下。", "问清教练的最低年龄与体验流程，备合适的头盔和装备。"]
+      ],
+      notes: [["足球", "用两个标志物作球门，踢几轮就换玩法。"], ["游泳", "挑一次愉快的水中适应，按他的舒适程度决定是否约课。"], ["羽毛球", "先玩抛接，想挥拍时试试短拍碰慢球。"], ["滑雪", "先确认孩子愿意、教练认可准备度，再考虑双板体验。"]]
+    },
+    {
+      age: "6–8", chapter: "学一点，也继续玩",
+      activities: [
+        ["打上一来一回", "用低网和短距离互相送球，试试发球和回到中间。", "打失一个球后，他还愿不愿意继续这一回合。", "若他想学，找能让初学者频繁触球的小班。"],
+        ["和同伴踢小场", "和朋友踢小场，轮换角色，让每个人都有机会拿球。", "他更想跟朋友玩、看比赛，还是练一个新动作。", "约一次同龄小场，或一起去看一场比赛。"],
+        ["练换气与回池边", "在合适的课上练换气、漂浮、转身和回到池边。弱泳者仍需成人近距离看护。", "他能不能在累之前停下来，主动找池边。", "问教练怎么评估水中自救和安全出水。"],
+        ["学会停与转", "在适合的低坡跟教练练控制速度、停车和转弯。", "他能不能按指令停下，愿不愿意重复同一段缓坡。", "检查头盔和雪具是否合身，预留休息和取暖时间。"]
+      ],
+      notes: [["足球", "约几位同伴踢小场，观察他最喜欢哪个角色。"], ["游泳", "复习换气、漂浮和回池边，按泳力安排监督。"], ["羽毛球", "把球打来回，比记分更适合练出手感。"], ["滑雪", "先问教练如何检查制动和转弯，再决定练哪条道。"]]
+    },
+    {
+      age: "9–12", chapter: "把运动留在生活里",
+      activities: [
+        ["约一场双打", "让他和喜欢的伙伴配对，一起决定练几拍还是打几局。", "他会不会自己约球，或想换搭档试一场。", "找方便往返、能持续约到人的场地。"],
+        ["和朋友组一队", "试试小队活动，踢球、看球或聊比赛都可以。", "他愿不愿意自己挑位置、约朋友、选想看的比赛。", "让他参与决策，留出自由踢球的时间。"],
+        ["找到想一直游的节奏", "选喜欢的泳姿与距离，也定期复习漂浮、转身和安全出水。", "他会不会主动提出去游，知道什么时候该休息。", "一起挑适合家庭节奏的泳池和频率。"],
+        ["一起选一条雪道", "根据当天雪况、人流和他实际的控速能力，和他一起定路线。", "能判断坡度、控制速度，也敢说这一条今天不滑。", "出发前检查雪场规则、装备和撤回路线。"]
+      ],
+      notes: [["足球", "让他选朋友、场地或一场想看的比赛。"], ["游泳", "一起挑一个愿意长期去的泳池，留点自由游的时间。"], ["羽毛球", "约一场熟人双打，让他自己选搭档或玩法。"], ["滑雪", "一起看雪道图，按当天的雪况与控速能力选路线。"]]
+    },
+    {
+      age: "13+", chapter: "他来选，你还能一起玩",
+      activities: [
+        ["留下一个球友圈", "一起打双打，或让他自己约同学参加活动。", "他愿不愿意为了见球友或打球主动留时间。", "把场地预约和装备选择逐步交给他。"],
+        ["决定自己的足球方式", "如果他喜欢，给他自由选择踢球、看球或参加球队的空间。", "他期待的是比赛、跟朋友出去，还是单纯想踢一会儿。", "如果加入球队，和他一起看训练安排与休息是否合适。"],
+        ["游泳成为自己的习惯", "按兴趣选择休闲游、提高技术或和朋友一起游，继续遵守场地安全规则。", "时间紧时，他会不会自己找机会回来游。", "一起确定开放时段和出行方案。"],
+        ["一起安排下一次雪行", "让他参与选择日期、雪场、路线和休息节奏。", "他能说出想滑什么，也知道哪些条件需要掉头。", "出发前一起看预报、开放雪道和雪场规则。"]
+      ],
+      notes: [["足球", "把活动的选择权交给他，从约人到看一场球都可以。"], ["游泳", "让他选想游的时段与节奏，照旧遵守场地安全规则。"], ["羽毛球", "空出一次球局，看看他想约谁、怎么玩。"], ["滑雪", "让他一起挑滑雪日，也一起确认雪况与可用雪道。"]]
+    }
+  ];
+
+  const ageNav = document.querySelector(".age-nav");
+  const seasonNav = document.querySelector(".season");
+  const sportsGrid = document.querySelector("#sports");
+  const seasonNote = document.querySelector("#season-note");
+  const previous = document.querySelector("#prev");
+  const next = document.querySelector("#next");
+  const sportsCards = sports.map(({ name, color }) => {
+    const card = document.querySelector("#sport-template").content.firstElementChild.cloneNode(true);
+    card.style.setProperty("--sport", color);
+    card.querySelector(".sport-name").textContent = name;
+    sportsGrid.append(card);
+    return card;
+  });
+  let ageIndex = 0;
+  const month = Number(new Intl.DateTimeFormat("en", { month: "numeric", timeZone: "Asia/Shanghai" }).format(new Date()));
+  // March starts spring, June summer, September autumn and December winter.
+  let seasonIndex = (Math.floor(month / 3) + 3) % 4;
+
+  const ageButtons = stages.map(({ age }, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = age + " 岁";
+    button.addEventListener("click", () => showAge(index));
+    ageNav.append(button);
+    return button;
+  });
+  const seasonButtons = seasons.map(({ name, color }, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name + "季";
+    button.style.setProperty("--season", color);
+    button.addEventListener("click", () => {
+      seasonIndex = index;
+      showSeason();
+    });
+    seasonNav.append(button);
+    return button;
+  });
+
+  function showSeason() {
+    const [sport, note] = stages[ageIndex].notes[seasonIndex];
+    seasonButtons.forEach((button, index) => button.setAttribute("aria-pressed", index === seasonIndex));
+    seasonNote.style.setProperty("--selected-season", seasons[seasonIndex].color);
+    seasonNote.querySelector("strong").textContent = sport;
+    seasonNote.querySelector("span").textContent = note;
+  }
+
+  function showAge(index) {
+    if (index < 0 || index >= stages.length) return;
+    ageIndex = index;
+    const { age, chapter, activities } = stages[index];
+    document.querySelector("#age").textContent = age;
+    document.querySelector("#chapter").textContent = chapter;
+    ageButtons.forEach((button, buttonIndex) => button.setAttribute("aria-pressed", index === buttonIndex));
+    sportsCards.forEach((card, cardIndex) => {
+      const [title, ...details] = activities[cardIndex];
+      card.open = false;
+      card.querySelector("strong").textContent = title;
+      card.querySelectorAll("dd").forEach((item, detailIndex) => { item.textContent = details[detailIndex]; });
+    });
+    previous.disabled = index === 0;
+    next.disabled = index === stages.length - 1;
+    showSeason();
+  }
+
+  previous.addEventListener("click", () => showAge(ageIndex - 1));
+  next.addEventListener("click", () => showAge(ageIndex + 1));
+  showAge(0);
+</script>
+</body>
+</html>
