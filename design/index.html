@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design | Xianning</title>
+<meta name="description" content="Xianning 的视觉手册、设计样例与可编辑模板。">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #222; background: #fff; font: 15px/1.65 Arial, "PingFang SC", sans-serif; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+header { display: flex; justify-content: space-between; margin: 0 4.5vw; padding: 22px 0; border-bottom: 1px solid #292a2a; }
+header a { text-decoration: none; }
+header a:hover { text-decoration: underline; }
+main { width: min(1100px, 91vw); margin: 48px auto 80px; }
+h1 { margin: 0 0 26px; font-size: clamp(36px, 6vw, 66px); line-height: 1.04; letter-spacing: -.055em; }
+article { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(18px, 5vw, 65px); align-items: center; padding-top: 24px; border-top: 1px solid #292a2a; }
+figure { margin: 0; min-width: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 6px; color: #555; font-size: .75rem; }
+h2 { margin: 0; font-size: clamp(24px, 3.5vw, 39px); line-height: 1.23; }
+article p { max-width: 26em; color: #555; margin: 12px 0 18px; }
+.work-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+@media (max-width: 700px) { main { margin-top: 29px; } article { grid-template-columns: 1fr; align-items: start; } }
+</style>
+</head>
+<body>
+<header><a href="/">Xianning</a><a href="/" aria-label="返回个人主页">首页</a></header>
+<main>
+  <h1 lang="en">Design</h1>
+  <article>
+    <figure>
+      <a href="./budapest/"><img src="./budapest/examples/research-film-preview.jpg" width="1120" height="719" alt="布达佩斯调研样例，左侧为剧照封面，右侧为画幅与布景证据页"></a>
+      <figcaption>封面剧照来自 <a href="https://www.architecturaldigest.com/gallery/grand-budapest-hotel-set-design-wes-anderson-slideshow">Fox Searchlight Pictures · Architectural Digest 图集第 4 张</a>。</figcaption>
+    </figure>
+    <div>
+      <h2>布达佩斯大饭店</h2>
+      <p>把电影里的大堂、招牌字和用色，做成可以编辑的技术报告、方案评审和调研简报。</p>
+      <div class="work-links"><a href="./budapest/">视觉手册</a><a href="./budapest/examples/research-film.html">完整样例</a><a href="./budapest/budapest-delivery-kit.zip" download>模板 ZIP</a></div>
+    </div>
+  </article>
+</main>
+</body>
+</html>
