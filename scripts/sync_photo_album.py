@@ -3,6 +3,7 @@
 import argparse
 import os
 import concurrent.futures
+import html
 import json
 import re
 import shutil
@@ -58,6 +59,35 @@ def capture(item):
     except Exception as error:
         return number, None, f'{type(error).__name__}: {str(error)[:160]}'
 
+def update_preview(issues):
+    """Keep the static home links in sync without promoting missing issues."""
+    path = ROOT.parent / 'collections' / 'index.html'
+    page = path.read_text(encoding='utf-8')
+    marker = '<ul aria-labelledby="collection-samples">'
+    if page.count(marker) != 1:
+        raise ValueError('expected one gallery preview on collections page')
+    start = page.index(marker) + len(marker)
+    end = page.index('</ul>', start)
+    # Keep hand-edited short titles when they still match the source.
+    labels = dict(re.findall(r'第 (\d+) 期 · ([^<]+)', page[start:end]))
+    lines = []
+    for issue in issues:
+        if not issue['images']:
+            continue
+        number, title = issue['id'], issue['title']
+        label = html.unescape(labels.get(str(number), ''))
+        if not label or not title.startswith(label.removesuffix('…')):
+            label = title.split()[0]
+            if len(label) > 14:
+                label = label[:14] + '…'
+        lines.append(f'        <li><a href="/collection/#/issue/{number}">第 {number} 期 · '
+                     f'{html.escape(label, quote=False)}<span aria-hidden="true">→</span></a></li>')
+        if len(lines) == 3:
+            break
+    updated = page[:start] + '\n' + '\n'.join(lines) + '\n      ' + page[end:]
+    if updated != page:
+        path.write_text(updated, encoding='utf-8')
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--manifest', type=Path, required=True);parser.add_argument('--workers',type=int,default=2,choices=[1,2]);parser.add_argument('--skip',type=int,action='append',default=[]);args=parser.parse_args()
     manifest=json.loads(args.manifest.read_text(encoding='utf-8'))
@@ -94,6 +124,7 @@ def main():
         if number not in existing: existing[number]={'id':number,'title':item['title'].removeprefix('集腋成裘：'),'date':'','url':item['url'],'images':[]}
     result=sorted(existing.values(),key=lambda x:x['id'],reverse=True)
     path=ROOT/'data.json'; temp=path.with_suffix('.json.tmp');temp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8');temp.replace(path)
+    update_preview(result)
     missing=[x['id'] for x in result if not x['images']]
     print(f'complete={len(result)-len(missing)} total={len(result)} missing={missing}',flush=True)
     if consecutive >= 5: print('stopped after consecutive failures',flush=True)
