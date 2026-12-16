@@ -62,6 +62,24 @@
 const items=[{title:'海豹突击队',english:'SEAL Team',kind:'剧集',status:'已看完',years:'2021、2025、2026 年',image:'assets/seal.jpg',seasons:[['26992364',2017],['30181083',2018],['33441955',2019],['35060150',2020],['35467045',2021],['35760435',2022],['36217794',2024]].map(([id,year],i)=>({image:`assets/seal-s${i+1}.jpg`,douban:`https://movie.douban.com/subject/${id}/`,year}))},{title:'美国谍梦',english:'The Americans',kind:'剧集',status:'已看完',years:'2026 年',image:'assets/americans.jpg',seasons:[['10539218',2013],['21963412',2014],['25870571',2015],['26359190',2016],['26710423',2017],['26802955',2018]].map(([id,year],i)=>({image:`assets/americans-s${i+1}.jpg`,douban:`https://movie.douban.com/subject/${id}/`,year}))},{title:'黎明之前',douban:'https://movie.douban.com/subject/4894070/',english:'Before the Dawn',kind:'剧集',status:'已看完',years:'2026 年',image:'assets/dawn.jpg?v=1'},{title:'交锋',douban:'https://movie.douban.com/subject/36314809/',english:'',kind:'剧集',status:'看过',years:'2026 年',image:'assets/jiaofeng.jpg?v=1'},{title:'悬崖',douban:'https://movie.douban.com/subject/6965622/',english:'',kind:'剧集',status:'已看完',years:'2026 年',image:'assets/xuanya.jpg?v=1'}];
 items.push({title:'王牌特工：特工学院',english:'Kingsman: The Secret Service',kind:'电影',status:'看过',years:'2026 年',image:'assets/kingsman-secret-service.jpg',douban:'https://movie.douban.com/subject/24405378/'},{title:'王牌特工：源起',english:"The King's Man",kind:'电影',status:'看过',years:'2026 年',image:'assets/kings-man.jpg',douban:'https://movie.douban.com/subject/27038228/'});
 items.push(...[
+  ['为全人类','For All Mankind','剧集','assets/for-all-mankind.jpg','27663962'],
+  ['切尔诺贝利','Chernobyl','剧集','assets/chernobyl.jpg','27098632'],
+  ['安多','Andor','剧集','assets/andor.jpg','30376895'],
+  ['最终流放','Last Exile','剧集','assets/last-exile.jpg','1305387'],
+  ['利维坦号战记','Leviathan','剧集','assets/leviathan.jpg','36923738'],
+  ['从海底出击','Das Boot','电影','assets/das-boot.jpg','1293909'],
+  ['猎杀红色十月','The Hunt for Red October','电影','assets/hunt-for-red-october.jpg','1293830'],
+  ['狼嚎','Le Chant du loup','电影','assets/wolfs-call.jpg','27150283'],
+  ['红潮风暴','Crimson Tide','电影','assets/crimson-tide.jpg','1295363'],
+  ['K-19：寡妇制造者','K-19: The Widowmaker','电影','assets/k19-widowmaker.jpg','1298245'],
+  ['奇爱博士','Dr. Strangelove','电影','assets/dr-strangelove.jpg','1322848'],
+  ['机动警察 剧场版 2','Patlabor 2: The Movie','电影','assets/patlabor-2.jpg','1449328'],
+  ['银翼杀手 2049','Blade Runner 2049','电影','assets/blade-runner-2049.jpg','10512661'],
+  ['蒸汽男孩','Steamboy','电影','assets/steamboy.jpg','1291576'],
+  ['水中生活','The Life Aquatic with Steve Zissou','电影','assets/life-aquatic.jpg','1308976'],
+  ['回忆三部曲：大炮之街','Memories: Cannon Fodder','电影','assets/memories-1995.jpg','1307897']
+].map(([title,english,kind,image,id])=>({title,english,kind,status:'想看',image,douban:`https://movie.douban.com/subject/${id}/`})));
+items.push(...[
   ["The Art of Doing Science and Engineering", "Richard W. Hamming", "assets/book-the-art-of-doing-science-and-engineering.webp", "https://stripe.press/book/the-art-of-doing-science-and-engineering", "35084167"],
   ["Boom: Bubbles and the End of Stagnation", "Byrne Hobart、Tobias Huber", "assets/book-boom.webp", "https://stripe.press/book/boom", "37112311"],
   ["Ignition!", "John D. Clark", "assets/book-ignition.webp", "https://www.rutgersuniversitypress.org/ignition/9780813599182", "30148524"],
@@ -153,7 +171,7 @@ function render(filter='all'){
     works.classList.toggle('hidden',!list.length);
     group.querySelector('.empty').classList.toggle('hidden',list.length>0);
     groups.append(group);
-    list.forEach(x=>{let b=document.createElement('button');b.className='work'+(x.seasons?' has-seasons':'');b.setAttribute('aria-label',`查看${x.title}，${x.status}`);let cover=x.seasons?x.seasons[0].image:x.image;let second=x.seasons?x.seasons[1].image:x.image;let third=x.seasons?`<img class="third" src="${x.seasons[2].image}" alt="">`:'';b.innerHTML=`<div class="work-top"><span class="work-title">${x.title}</span><span class="work-meta">${x.kind} / ${x.status}</span></div><div class="work-english">${x.english}${x.seasons?` <span class="season-count">· ${x.seasons.length} 季</span>`:''}</div><div class="image-stack">${third}<img class="back" src="${second}" alt=""><img class="front" src="${cover}" alt=""></div><div class="work-note"><span>${x.publisher?'':(x.years||'观看时间未记录')}</span><span>↗</span></div>`;b.onclick=()=>openItem(x);works.append(b)});
+    list.forEach(x=>{let b=document.createElement('button');b.className='work'+(x.seasons?' has-seasons':'');b.setAttribute('aria-label',`查看${x.title}，${x.status}`);let cover=x.seasons?x.seasons[0].image:x.image;let second=x.seasons?x.seasons[1].image:x.image;let third=x.seasons?`<img class="third" src="${x.seasons[2].image}" alt="">`:'';b.innerHTML=`<div class="work-top"><span class="work-title">${x.title}</span><span class="work-meta">${x.kind} / ${x.status}</span></div><div class="work-english">${x.english}${x.seasons?` <span class="season-count">· ${x.seasons.length} 季</span>`:''}</div><div class="image-stack">${third}<img class="back" src="${second}" alt=""><img class="front" src="${cover}" alt=""></div><div class="work-note"><span>${x.publisher||x.status==='想看'||x.status==='想读'?(x.years||''):(x.years||'观看时间未记录')}</span><span>↗</span></div>`;b.onclick=()=>openItem(x);works.append(b)});
   }
 }
 const filters=document.querySelectorAll('[data-filter]');
