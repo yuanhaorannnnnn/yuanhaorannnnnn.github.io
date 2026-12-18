@@ -49,9 +49,6 @@
         display: block;
         max-width: 100%;
       }
-      i {
-        font-style: normal;
-      }
       button {
         text-align: inherit;
       }
@@ -98,16 +95,12 @@
       .notes a {
         display: grid;
         width: 100%;
-        grid-template-columns: 31% 1fr 24px;
+        grid-template-columns: 31% 1fr;
         align-items: center;
         padding: 21px 0;
         gap: 8px;
         border-bottom: 1px solid #8383834a;
         transition: color 0.2s;
-      }
-      .proj i,
-      .notes i {
-        text-align: right;
       }
       .proj b {
         font-weight: 500;
@@ -120,10 +113,6 @@
       .proj:hover,
       .notes a:hover {
         color: var(--accent, #164ad6);
-      }
-      .proj:hover i,
-      .notes a:hover i {
-        transform: translate(2px, -2px);
       }
       .plane {
         position: relative;
@@ -218,7 +207,7 @@
         }
         .proj,
         .notes a {
-          grid-template-columns: 30% 1fr 18px;
+          grid-template-columns: 30% 1fr;
           font-size: 15px;
         }
         .proj span {
@@ -505,8 +494,8 @@
           做一些工具，研究仿真与人工智能。<br />看电影，偶尔写点东西。<br />也和孩子一起，重新认识这个世界。
         </p>
         <div class="contact">
-          <a href="/cv.pdf?v=1">简历 ↗</a><a href="https://github.com/yuanhaorannnnnn">GitHub ↗</a
-          ><a href="https://x.com/haoran_yuan">X ↗</a>
+          <a href="/cv.pdf?v=1">简历</a><a href="https://github.com/yuanhaorannnnnn">GitHub</a
+          ><a href="https://x.com/haoran_yuan">X</a>
         </div>
       </div>
       <a class="down" href="#recent"><span>↓</span> 最近在做什么</a>
@@ -518,7 +507,7 @@
           <p>
             一张照片能告诉我们多少事？从两排舷窗到机尾上的颜色，SkyScout 把答案拆成下一次抬头也能找到的线索。
           </p>
-          <button class="link" data-sky>看一次识别过程　↗</button>
+          <button class="link" data-sky>看一次识别过程</button>
         </div>
         <button aria-label="打开 SkyScout 样例" data-sky class="plane">
           <img src="/image/skyscout-a380.jpg" alt="空客 A380" />
@@ -528,7 +517,7 @@
         <div>
           <h2>从电影里，<br />借来一间大堂。</h2>
           <p>把《布达佩斯大饭店》的对称、色彩和招牌字，放进一份可以编辑的报告。</p>
-          <a class="link" href="/design/budapest/">翻开视觉手册　↗</a>
+          <a class="link" href="/design/budapest/">翻开视觉手册</a>
         </div>
         <figure>
           <a href="/design/budapest/"
@@ -543,28 +532,28 @@
       <section class="a-list">
         <h2>最近的片段</h2>
         <div class="notes">
-          <a href="/notes/2026-11-16-01/"><small>文章</small><span>AI 缩小了哪些差距</span><i>↗</i></a
-          ><a href="/design/budapest/"><small>设计</small><span>布达佩斯大饭店 · 视觉手册</span><i>↗</i></a
-          ><a href="/sports-calendar/"><small>亲子</small><span>十六的运动日历</span><i>↗</i></a
-          ><a href="/collection/#/issue/270"><small>收藏</small><span>集腋成裘 · 第 270 期</span><i>↗</i></a
-          ><a href="/culture/"><small>书影音</small><span>王牌特工：特工学院</span><i>↗</i></a>
+          <a href="/notes/2026-11-16-01/"><small>文章</small><span>AI 缩小了哪些差距</span></a
+          ><a href="/design/budapest/"><small>设计</small><span>布达佩斯大饭店 · 视觉手册</span></a
+          ><a href="/sports-calendar/"><small>亲子</small><span>十六的运动日历</span></a
+          ><a href="/collection/#/issue/270"><small>收藏</small><span>集腋成裘 · 第 270 期</span></a
+          ><a href="/culture/"><small>书影音</small><span>王牌特工：特工学院</span></a>
         </div>
       </section>
       <section class="a-list">
         <h2>做过的工具</h2>
         <div>
           <a class="proj" href="https://github.com/yuanhaorannnnnn/stroll"
-            ><b>Stroll</b><span>地点、天气与路线的生活助手</span><i>↗</i></a
+            ><b>Stroll</b><span>地点、天气与路线的生活助手</span></a
           ><a class="proj" href="https://github.com/yuanhaorannnnnn/agent-skills"
-            ><b>Skills</b><span>给 coding agents 用的技能和工作流</span><i>↗</i></a
+            ><b>Skills</b><span>给 coding agents 用的技能和工作流</span></a
           ><a class="proj" href="https://github.com/yuanhaorannnnnn/codex-dsh"
-            ><b>Codex DSH</b><span>把任务交给本机 DeepSeek，跟进执行进度</span><i>↗</i></a
+            ><b>Codex DSH</b><span>把任务交给本机 DeepSeek，跟进执行进度</span></a
           ><a class="proj" href="https://github.com/yuanhaorannnnnn/MediaDesk"
-            ><b>MediaDesk</b><span>整理、播放和回看音视频</span><i>↗</i></a
+            ><b>MediaDesk</b><span>整理、播放和回看音视频</span></a
           ><a class="proj" href="https://github.com/yuanhaorannnnnn/skyscout" title="私有仓库，需访问权限"
-            ><b>SkyScout</b><span>和孩子一起，从照片里认识飞机</span><i>↗</i></a
+            ><b>SkyScout</b><span>和孩子一起，从照片里认识飞机</span></a
           ><a class="proj" href="https://github.com/yuanhaorannnnnn/lan-review"
-            ><b>LanReview</b><span>在同一张图上标注、讨论和评审</span><i>↗</i></a
+            ><b>LanReview</b><span>在同一张图上标注、讨论和评审</span></a
           >
         </div>
       </section>
@@ -573,8 +562,8 @@
     <footer>
       <span>© Xianning</span>
       <div class="contact">
-        <a href="/cv.pdf?v=1">简历 ↗</a><a href="https://github.com/yuanhaorannnnnn">GitHub ↗</a
-        ><a href="https://x.com/haoran_yuan">X ↗</a>
+        <a href="/cv.pdf?v=1">简历</a><a href="https://github.com/yuanhaorannnnnn">GitHub</a
+        ><a href="https://x.com/haoran_yuan">X</a>
       </div>
       <button data-up>回到顶部 ↑</button>
     </footer>
@@ -586,7 +575,7 @@
         <small
           >识别样例 · Emirates Airbus A380<br />摄影
           <a href="https://commons.wikimedia.org/wiki/File:Emirates_Airbus_A380-800_A6-EUD.jpg"
-            >Malokkii / Wikimedia Commons ↗</a
+            >Malokkii / Wikimedia Commons</a
           ></small
         >
       </div>
