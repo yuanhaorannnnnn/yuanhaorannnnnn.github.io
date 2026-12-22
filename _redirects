@@ -13,3 +13,8 @@
 /projects/lanreview https://github.com/yuanhaorannnnnn/lan-review 301
 /projects/lanreview/ https://github.com/yuanhaorannnnnn/lan-review 301
 /projects/lanreview/index.html https://github.com/yuanhaorannnnnn/lan-review 301
+
+/rose https://rose.yzysixteen.com/ 301
+/rose/ https://rose.yzysixteen.com/ 301
+/rose/index.html https://rose.yzysixteen.com/ 301
+/rose/* https://rose.yzysixteen.com/:splat 301
